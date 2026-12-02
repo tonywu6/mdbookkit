@@ -12,6 +12,7 @@ repository.workspace = true
 categories = ["text-processing", "development-tools", "command-line-utilities"]
 description = "mdBook preprocessor to support intra-doc links"
 documentation = "https://docs.tonywu.dev/mdbookkit/rustdoc-links"
+homepage = "https://docs.tonywu.dev/mdbookkit/rustdoc-links"
 keywords = ["mdbook", "markdown", "documentation", "rust-analyzer", "rustdoc"]
 readme = "README.md"
 
@@ -51,3 +52,6 @@ pkg-url = "{ repo }/releases/download/{ name }-v{ version }/{ name }-{ target }{
 pkg-fmt = "zip"
 [package.metadata.binstall.overrides.aarch64-pc-windows-msvc]
 pkg-fmt = "zip"
+
+[lints]
+cargo.redundant_homepage = "allow" # required by env!("CARGO_PKG_HOMEPAGE")
