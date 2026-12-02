@@ -13,11 +13,22 @@ warning: unresolved link to `crate::func`
   = note: in order to resolve links, the preprocessor creates a temporary crate;
           the following prelude has been implicitly added to the temporary crate:
           `use preludes_implicit::*;`
+help: there's a similarly named item `fun`
+  |
+9 - - [`crate::func`]
+9 + - [`crate::fun`]
+  |
 
 warning: unresolved link to `func`
   --> index.md:10:5
    |
 10 | - [`func`]
    |     ^^^^ no item named `func` in scope
+   |
+help: there's a similarly named item `fun`
+   |
+10 - - [`func`]
+10 + - [`fun`]
+   |
 
  WARN mdbook-rustdoc-links: finished with warnings

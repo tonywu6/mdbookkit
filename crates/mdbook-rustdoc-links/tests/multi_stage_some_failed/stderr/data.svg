@@ -1,8 +1,11 @@
-<svg width="1894px" height="686px" xmlns="http://www.w3.org/2000/svg">
+<svg width="1894px" height="776px" xmlns="http://www.w3.org/2000/svg">
   <style>
     .fg { fill: #B2B2B2 }
     .bg { fill: #1A1A1A }
     .fg-bright-blue { fill: #5CADF1 }
+    .fg-bright-cyan { fill: #51B5C3 }
+    .fg-bright-green { fill: #96C475 }
+    .fg-bright-red { fill: #E06C75 }
     .fg-yellow { fill: #D19A66 }
     .container {
       padding: 0 10px;
@@ -89,9 +92,19 @@
 </tspan>
     <tspan x="10px" y="640px"><tspan>          `use multi_stage_some_failed::*;`</tspan>
 </tspan>
-    <tspan x="10px" y="658px">
+    <tspan x="10px" y="658px"><tspan class="fg-bright-cyan bold">help</tspan><tspan>: there's a similarly named item `amd64_only`</tspan>
 </tspan>
-    <tspan x="10px" y="676px"><tspan class="fg-yellow"> WARN</tspan><tspan> </tspan><tspan class="bold">mdbook-rustdoc-links</tspan><tspan>: finished with warnings</tspan>
+    <tspan x="10px" y="676px"><tspan>  </tspan><tspan class="fg-bright-blue bold">|</tspan>
+</tspan>
+    <tspan x="10px" y="694px"><tspan class="fg-bright-blue bold">2</tspan><tspan> </tspan><tspan class="fg-bright-red">- </tspan><tspan>- [`</tspan><tspan class="fg-bright-red">crate::arm64_only</tspan><tspan>`]</tspan>
+</tspan>
+    <tspan x="10px" y="712px"><tspan class="fg-bright-blue bold">2</tspan><tspan> </tspan><tspan class="fg-bright-green">+ </tspan><tspan>- [`</tspan><tspan class="fg-bright-green">crate::amd64_only</tspan><tspan>`]</tspan>
+</tspan>
+    <tspan x="10px" y="730px"><tspan>  </tspan><tspan class="fg-bright-blue bold">|</tspan>
+</tspan>
+    <tspan x="10px" y="748px">
+</tspan>
+    <tspan x="10px" y="766px"><tspan class="fg-yellow"> WARN</tspan><tspan> </tspan><tspan class="bold">mdbook-rustdoc-links</tspan><tspan>: finished with warnings</tspan>
 </tspan>
   </text>
 
