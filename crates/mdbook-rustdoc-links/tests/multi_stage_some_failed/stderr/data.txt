@@ -33,5 +33,10 @@ warning: unresolved link to `crate::arm64_only`
   = note: in order to resolve links, the preprocessor creates a temporary crate;
           the following prelude has been implicitly added to the temporary crate:
           `use multi_stage_some_failed::*;`
+help: there's a similarly named item `amd64_only`
+  |
+2 - - [`crate::arm64_only`]
+2 + - [`crate::amd64_only`]
+  |
 
  WARN mdbook-rustdoc-links: finished with warnings

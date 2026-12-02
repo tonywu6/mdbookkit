@@ -1,8 +1,11 @@
-<svg width="740px" height="434px" xmlns="http://www.w3.org/2000/svg">
+<svg width="740px" height="632px" xmlns="http://www.w3.org/2000/svg">
   <style>
     .fg { fill: #B2B2B2 }
     .bg { fill: #1A1A1A }
     .fg-bright-blue { fill: #5CADF1 }
+    .fg-bright-cyan { fill: #51B5C3 }
+    .fg-bright-green { fill: #96C475 }
+    .fg-bright-red { fill: #E06C75 }
     .fg-yellow { fill: #D19A66 }
     .container {
       padding: 0 10px;
@@ -49,21 +52,43 @@
 </tspan>
     <tspan x="10px" y="280px"><tspan>          `use preludes_implicit::*;`</tspan>
 </tspan>
-    <tspan x="10px" y="298px">
+    <tspan x="10px" y="298px"><tspan class="fg-bright-cyan bold">help</tspan><tspan>: there's a similarly named item `fun`</tspan>
 </tspan>
-    <tspan x="10px" y="316px"><tspan class="fg-yellow bold">warning</tspan><tspan class="bold">: unresolved link to `func`</tspan>
+    <tspan x="10px" y="316px"><tspan>  </tspan><tspan class="fg-bright-blue bold">|</tspan>
 </tspan>
-    <tspan x="10px" y="334px"><tspan>  </tspan><tspan class="fg-bright-blue bold">--&gt; </tspan><tspan>index.md:10:5</tspan>
+    <tspan x="10px" y="334px"><tspan class="fg-bright-blue bold">9</tspan><tspan> </tspan><tspan class="fg-bright-red">- </tspan><tspan>- [`</tspan><tspan class="fg-bright-red">crate::func</tspan><tspan>`]</tspan>
 </tspan>
-    <tspan x="10px" y="352px"><tspan>   </tspan><tspan class="fg-bright-blue bold">|</tspan>
+    <tspan x="10px" y="352px"><tspan class="fg-bright-blue bold">9</tspan><tspan> </tspan><tspan class="fg-bright-green">+ </tspan><tspan>- [`</tspan><tspan class="fg-bright-green">crate::fun</tspan><tspan>`]</tspan>
 </tspan>
-    <tspan x="10px" y="370px"><tspan class="fg-bright-blue bold">10</tspan><tspan> </tspan><tspan class="fg-bright-blue bold">|</tspan><tspan> - [`</tspan><tspan class="fg-yellow bold">func</tspan><tspan>`]</tspan>
+    <tspan x="10px" y="370px"><tspan>  </tspan><tspan class="fg-bright-blue bold">|</tspan>
 </tspan>
-    <tspan x="10px" y="388px"><tspan>   </tspan><tspan class="fg-bright-blue bold">|</tspan><tspan>     </tspan><tspan class="fg-yellow bold">^^^^</tspan><tspan> </tspan><tspan class="fg-yellow bold">no item named `func` in scope</tspan>
+    <tspan x="10px" y="388px">
 </tspan>
-    <tspan x="10px" y="406px">
+    <tspan x="10px" y="406px"><tspan class="fg-yellow bold">warning</tspan><tspan class="bold">: unresolved link to `func`</tspan>
 </tspan>
-    <tspan x="10px" y="424px"><tspan class="fg-yellow"> WARN</tspan><tspan> </tspan><tspan class="bold">mdbook-rustdoc-links</tspan><tspan>: finished with warnings</tspan>
+    <tspan x="10px" y="424px"><tspan>  </tspan><tspan class="fg-bright-blue bold">--&gt; </tspan><tspan>index.md:10:5</tspan>
+</tspan>
+    <tspan x="10px" y="442px"><tspan>   </tspan><tspan class="fg-bright-blue bold">|</tspan>
+</tspan>
+    <tspan x="10px" y="460px"><tspan class="fg-bright-blue bold">10</tspan><tspan> </tspan><tspan class="fg-bright-blue bold">|</tspan><tspan> - [`</tspan><tspan class="fg-yellow bold">func</tspan><tspan>`]</tspan>
+</tspan>
+    <tspan x="10px" y="478px"><tspan>   </tspan><tspan class="fg-bright-blue bold">|</tspan><tspan>     </tspan><tspan class="fg-yellow bold">^^^^</tspan><tspan> </tspan><tspan class="fg-yellow bold">no item named `func` in scope</tspan>
+</tspan>
+    <tspan x="10px" y="496px"><tspan>   </tspan><tspan class="fg-bright-blue bold">|</tspan>
+</tspan>
+    <tspan x="10px" y="514px"><tspan class="fg-bright-cyan bold">help</tspan><tspan>: there's a similarly named item `fun`</tspan>
+</tspan>
+    <tspan x="10px" y="532px"><tspan>   </tspan><tspan class="fg-bright-blue bold">|</tspan>
+</tspan>
+    <tspan x="10px" y="550px"><tspan class="fg-bright-blue bold">10</tspan><tspan> </tspan><tspan class="fg-bright-red">- </tspan><tspan>- [`</tspan><tspan class="fg-bright-red">func</tspan><tspan>`]</tspan>
+</tspan>
+    <tspan x="10px" y="568px"><tspan class="fg-bright-blue bold">10</tspan><tspan> </tspan><tspan class="fg-bright-green">+ </tspan><tspan>- [`</tspan><tspan class="fg-bright-green">fun</tspan><tspan>`]</tspan>
+</tspan>
+    <tspan x="10px" y="586px"><tspan>   </tspan><tspan class="fg-bright-blue bold">|</tspan>
+</tspan>
+    <tspan x="10px" y="604px">
+</tspan>
+    <tspan x="10px" y="622px"><tspan class="fg-yellow"> WARN</tspan><tspan> </tspan><tspan class="bold">mdbook-rustdoc-links</tspan><tspan>: finished with warnings</tspan>
 </tspan>
   </text>
 

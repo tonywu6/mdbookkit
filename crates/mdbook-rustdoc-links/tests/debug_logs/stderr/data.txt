@@ -153,7 +153,7 @@ DEBUG mdbook-rustdoc-links:build: resolved path mappings: PathMapper {
 TRACE mdbook-rustdoc-links:build: CompilerArtifact(Artifact { package_id: PackageId { repr: "path+file://[TEST_DIR]/debug_logs#0.1.0" }, manifest_path: "[TEST_DIR]/debug_logs/Cargo.toml", target: Target { name: "debug_logs", kind: [Lib], crate_types: [Lib], required_features: [], src_path: "[TEST_DIR]/debug_logs/src/lib.rs", edition: E2024, doctest: true, test: true, doc: true }, profile: ArtifactProfile { opt_level: "0", debuginfo: Full, debug_assertions: true, overflow_checks: true, test: false }, features: [], filenames: ["[TEST_DIR]/debug_logs/target/aarch64-unknown-linux-gnu/doc/debug_logs/index.html"], executable: None, fresh: false }) instance=1
 TRACE mdbook-rustdoc-links:build: BuildFinished(BuildFinished { success: true }) instance=1
  INFO mdbook-rustdoc-links:build:cargo-check: started instance=1 cargo check
-TRACE mdbook-rustdoc-links:build: CompilerArtifact(Artifact { package_id: PackageId { repr: "path+file://[TEST_DIR]/debug_logs#0.1.0" }, manifest_path: "[TEST_DIR]/debug_logs/Cargo.toml", target: Target { name: "debug_logs", kind: [Lib], crate_types: [Lib], required_features: [], src_path: "[TEST_DIR]/debug_logs/src/lib.rs", edition: E2024, doctest: true, test: true, doc: true }, profile: ArtifactProfile { opt_level: "0", debuginfo: Full, debug_assertions: true, overflow_checks: true, test: false }, features: [], filenames: ["[TEST_DIR]/debug_logs/target/aarch64-unknown-linux-gnu/debug/deps/libdebug_logs-[BUILD_HASH].rmeta"], executable: None, fresh: false }) instance=1
+TRACE mdbook-rustdoc-links:build: CompilerArtifact(Artifact { package_id: PackageId { repr: "path+file://[TEST_DIR]/debug_logs#0.1.0" }, manifest_path: "[TEST_DIR]/debug_logs/Cargo.toml", target: Target { name: "debug_logs", kind: [Lib], crate_types: [Lib], required_features: [], src_path: "[TEST_DIR]/debug_logs/src/lib.rs", edition: E2024, doctest: true, test: true, doc: true }, profile: ArtifactProfile { opt_level: "0", debuginfo: Full, debug_assertions: true, overflow_checks: true, test: false }, features: [], filenames: ["[TEST_DIR]/debug_logs/target/aarch64-unknown-linux-gnu/debug/build/debug_logs/[CRATE_HASH]/out/libdebug_logs-[BUILD_HASH].rmeta"], executable: None, fresh: false }) instance=1
 TRACE mdbook-rustdoc-links:build: BuildFinished(BuildFinished { success: true }) instance=1
 TRACE mdbook-rustdoc-links:build: CompilerOutput {
     targets: {
@@ -165,7 +165,7 @@ TRACE mdbook-rustdoc-links:build: CompilerOutput {
         },
     },
     libs: {
-        "debug_logs [aarch64-unknown-linux-gnu]": "aarch64-unknown-linux-gnu/debug/deps/libdebug_logs-[BUILD_HASH].rmeta",
+        "debug_logs [aarch64-unknown-linux-gnu]": "aarch64-unknown-linux-gnu/debug/build/debug_logs/[CRATE_HASH]/out/libdebug_logs-[BUILD_HASH].rmeta",
     },
     docs: {
         "debug_logs [aarch64-unknown-linux-gnu]": "aarch64-unknown-linux-gnu/doc/debug_logs/index.html",
@@ -289,7 +289,7 @@ DEBUG mdbook-rustdoc-links:build: resolved path mappings: PathMapper {
 TRACE mdbook-rustdoc-links:build: CompilerArtifact(Artifact { package_id: PackageId { repr: "path+file://[TEST_DIR]/debug_logs#0.1.0" }, manifest_path: "[TEST_DIR]/debug_logs/Cargo.toml", target: Target { name: "debug_logs", kind: [Lib], crate_types: [Lib], required_features: [], src_path: "[TEST_DIR]/debug_logs/src/lib.rs", edition: E2024, doctest: true, test: true, doc: true }, profile: ArtifactProfile { opt_level: "0", debuginfo: Full, debug_assertions: true, overflow_checks: true, test: false }, features: ["fancy"], filenames: ["[TEST_DIR]/debug_logs/target/doc/debug_logs/index.html"], executable: None, fresh: false }) instance=2
 TRACE mdbook-rustdoc-links:build: BuildFinished(BuildFinished { success: true }) instance=2
  INFO mdbook-rustdoc-links:build:cargo-check: started instance=2 cargo check
-TRACE mdbook-rustdoc-links:build: CompilerArtifact(Artifact { package_id: PackageId { repr: "path+file://[TEST_DIR]/debug_logs#0.1.0" }, manifest_path: "[TEST_DIR]/debug_logs/Cargo.toml", target: Target { name: "debug_logs", kind: [Lib], crate_types: [Lib], required_features: [], src_path: "[TEST_DIR]/debug_logs/src/lib.rs", edition: E2024, doctest: true, test: true, doc: true }, profile: ArtifactProfile { opt_level: "0", debuginfo: Full, debug_assertions: true, overflow_checks: true, test: false }, features: ["fancy"], filenames: ["[TEST_DIR]/debug_logs/target/debug/deps/libdebug_logs-[BUILD_HASH].rmeta"], executable: None, fresh: false }) instance=2
+TRACE mdbook-rustdoc-links:build: CompilerArtifact(Artifact { package_id: PackageId { repr: "path+file://[TEST_DIR]/debug_logs#0.1.0" }, manifest_path: "[TEST_DIR]/debug_logs/Cargo.toml", target: Target { name: "debug_logs", kind: [Lib], crate_types: [Lib], required_features: [], src_path: "[TEST_DIR]/debug_logs/src/lib.rs", edition: E2024, doctest: true, test: true, doc: true }, profile: ArtifactProfile { opt_level: "0", debuginfo: Full, debug_assertions: true, overflow_checks: true, test: false }, features: ["fancy"], filenames: ["[TEST_DIR]/debug_logs/target/debug/build/debug_logs/[CRATE_HASH]/out/libdebug_logs-[BUILD_HASH].rmeta"], executable: None, fresh: false }) instance=2
 TRACE mdbook-rustdoc-links:build: BuildFinished(BuildFinished { success: true }) instance=2
 TRACE mdbook-rustdoc-links:build: CompilerOutput {
     targets: {},
@@ -299,7 +299,7 @@ TRACE mdbook-rustdoc-links:build: CompilerOutput {
         },
     },
     libs: {
-        "debug_logs [*]": "debug/deps/libdebug_logs-[BUILD_HASH].rmeta",
+        "debug_logs [*]": "debug/build/debug_logs/[CRATE_HASH]/out/libdebug_logs-[BUILD_HASH].rmeta",
     },
     docs: {
         "debug_logs [*]": "doc/debug_logs/index.html",

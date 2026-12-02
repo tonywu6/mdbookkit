@@ -3,6 +3,12 @@ warning: unresolved link to `tap::tap::Tab`
    |
 10 | - [`tap::tap::Tab`]
    |     ^^^^^^^^^^^^^ no item named `Tab` in module `tap`
+   |
+help: there's a similarly named item `Tap`
+   |
+10 - - [`tap::tap::Tab`]
+10 + - [`tap::tap::Tap`]
+   |
 
 warning: unresolved link to `tap::tap::Tap::tab`
   --> index.md:11:5

@@ -333,7 +333,7 @@
 </tspan>
     <tspan x="10px" y="2800px"><tspan class="fg-green"> INFO</tspan><tspan> </tspan><tspan class="bold">mdbook-rustdoc-links</tspan><tspan>:</tspan><tspan class="bold">build</tspan><tspan>:</tspan><tspan class="bold">cargo-check</tspan><tspan>: started </tspan><tspan class="italic dimmed">instance</tspan><tspan class="dimmed">=</tspan><tspan>1 </tspan><tspan class="dimmed">cargo check</tspan>
 </tspan>
-    <tspan x="10px" y="2818px"><tspan class="fg-magenta">TRACE</tspan><tspan> </tspan><tspan class="bold">mdbook-rustdoc-links</tspan><tspan>:</tspan><tspan class="bold">build</tspan><tspan>: CompilerArtifact(Artifact { package_id: PackageId { repr: "path+file://[TEST_DIR]/debug_logs#0.1.0" }, manifest_path: "[TEST_DIR]/debug_logs/Cargo.toml", target: Target { name: "debug_logs", kind: [Lib], crate_types: [Lib], required_features: [], src_path: "[TEST_DIR]/debug_logs/src/lib.rs", edition: E2024, doctest: true, test: true, doc: true }, profile: ArtifactProfile { opt_level: "0", debuginfo: Full, debug_assertions: true, overflow_checks: true, test: false }, features: [], filenames: ["[TEST_DIR]/debug_logs/target/aarch64-unknown-linux-gnu/debug/deps/libdebug_logs-[BUILD_HASH].rmeta"], executable: None, fresh: false }) </tspan><tspan class="italic dimmed">instance</tspan><tspan class="dimmed">=</tspan><tspan>1</tspan>
+    <tspan x="10px" y="2818px"><tspan class="fg-magenta">TRACE</tspan><tspan> </tspan><tspan class="bold">mdbook-rustdoc-links</tspan><tspan>:</tspan><tspan class="bold">build</tspan><tspan>: CompilerArtifact(Artifact { package_id: PackageId { repr: "path+file://[TEST_DIR]/debug_logs#0.1.0" }, manifest_path: "[TEST_DIR]/debug_logs/Cargo.toml", target: Target { name: "debug_logs", kind: [Lib], crate_types: [Lib], required_features: [], src_path: "[TEST_DIR]/debug_logs/src/lib.rs", edition: E2024, doctest: true, test: true, doc: true }, profile: ArtifactProfile { opt_level: "0", debuginfo: Full, debug_assertions: true, overflow_checks: true, test: false }, features: [], filenames: ["[TEST_DIR]/debug_logs/target/aarch64-unknown-linux-gnu/debug/build/debug_logs/[CRATE_HASH]/out/libdebug_logs-[BUILD_HASH].rmeta"], executable: None, fresh: false }) </tspan><tspan class="italic dimmed">instance</tspan><tspan class="dimmed">=</tspan><tspan>1</tspan>
 </tspan>
     <tspan x="10px" y="2836px"><tspan class="fg-magenta">TRACE</tspan><tspan> </tspan><tspan class="bold">mdbook-rustdoc-links</tspan><tspan>:</tspan><tspan class="bold">build</tspan><tspan>: BuildFinished(BuildFinished { success: true }) </tspan><tspan class="italic dimmed">instance</tspan><tspan class="dimmed">=</tspan><tspan>1</tspan>
 </tspan>
@@ -357,7 +357,7 @@
 </tspan>
     <tspan x="10px" y="3016px"><tspan>    libs: {</tspan>
 </tspan>
-    <tspan x="10px" y="3034px"><tspan>        "debug_logs [aarch64-unknown-linux-gnu]": "aarch64-unknown-linux-gnu/debug/deps/libdebug_logs-[BUILD_HASH].rmeta",</tspan>
+    <tspan x="10px" y="3034px"><tspan>        "debug_logs [aarch64-unknown-linux-gnu]": "aarch64-unknown-linux-gnu/debug/build/debug_logs/[CRATE_HASH]/out/libdebug_logs-[BUILD_HASH].rmeta",</tspan>
 </tspan>
     <tspan x="10px" y="3052px"><tspan>    },</tspan>
 </tspan>
@@ -605,7 +605,7 @@
 </tspan>
     <tspan x="10px" y="5248px"><tspan class="fg-green"> INFO</tspan><tspan> </tspan><tspan class="bold">mdbook-rustdoc-links</tspan><tspan>:</tspan><tspan class="bold">build</tspan><tspan>:</tspan><tspan class="bold">cargo-check</tspan><tspan>: started </tspan><tspan class="italic dimmed">instance</tspan><tspan class="dimmed">=</tspan><tspan>2 </tspan><tspan class="dimmed">cargo check</tspan>
 </tspan>
-    <tspan x="10px" y="5266px"><tspan class="fg-magenta">TRACE</tspan><tspan> </tspan><tspan class="bold">mdbook-rustdoc-links</tspan><tspan>:</tspan><tspan class="bold">build</tspan><tspan>: CompilerArtifact(Artifact { package_id: PackageId { repr: "path+file://[TEST_DIR]/debug_logs#0.1.0" }, manifest_path: "[TEST_DIR]/debug_logs/Cargo.toml", target: Target { name: "debug_logs", kind: [Lib], crate_types: [Lib], required_features: [], src_path: "[TEST_DIR]/debug_logs/src/lib.rs", edition: E2024, doctest: true, test: true, doc: true }, profile: ArtifactProfile { opt_level: "0", debuginfo: Full, debug_assertions: true, overflow_checks: true, test: false }, features: ["fancy"], filenames: ["[TEST_DIR]/debug_logs/target/debug/deps/libdebug_logs-[BUILD_HASH].rmeta"], executable: None, fresh: false }) </tspan><tspan class="italic dimmed">instance</tspan><tspan class="dimmed">=</tspan><tspan>2</tspan>
+    <tspan x="10px" y="5266px"><tspan class="fg-magenta">TRACE</tspan><tspan> </tspan><tspan class="bold">mdbook-rustdoc-links</tspan><tspan>:</tspan><tspan class="bold">build</tspan><tspan>: CompilerArtifact(Artifact { package_id: PackageId { repr: "path+file://[TEST_DIR]/debug_logs#0.1.0" }, manifest_path: "[TEST_DIR]/debug_logs/Cargo.toml", target: Target { name: "debug_logs", kind: [Lib], crate_types: [Lib], required_features: [], src_path: "[TEST_DIR]/debug_logs/src/lib.rs", edition: E2024, doctest: true, test: true, doc: true }, profile: ArtifactProfile { opt_level: "0", debuginfo: Full, debug_assertions: true, overflow_checks: true, test: false }, features: ["fancy"], filenames: ["[TEST_DIR]/debug_logs/target/debug/build/debug_logs/[CRATE_HASH]/out/libdebug_logs-[BUILD_HASH].rmeta"], executable: None, fresh: false }) </tspan><tspan class="italic dimmed">instance</tspan><tspan class="dimmed">=</tspan><tspan>2</tspan>
 </tspan>
     <tspan x="10px" y="5284px"><tspan class="fg-magenta">TRACE</tspan><tspan> </tspan><tspan class="bold">mdbook-rustdoc-links</tspan><tspan>:</tspan><tspan class="bold">build</tspan><tspan>: BuildFinished(BuildFinished { success: true }) </tspan><tspan class="italic dimmed">instance</tspan><tspan class="dimmed">=</tspan><tspan>2</tspan>
 </tspan>
@@ -625,7 +625,7 @@
 </tspan>
     <tspan x="10px" y="5428px"><tspan>    libs: {</tspan>
 </tspan>
-    <tspan x="10px" y="5446px"><tspan>        "debug_logs [*]": "debug/deps/libdebug_logs-[BUILD_HASH].rmeta",</tspan>
+    <tspan x="10px" y="5446px"><tspan>        "debug_logs [*]": "debug/build/debug_logs/[CRATE_HASH]/out/libdebug_logs-[BUILD_HASH].rmeta",</tspan>
 </tspan>
     <tspan x="10px" y="5464px"><tspan>    },</tspan>
 </tspan>

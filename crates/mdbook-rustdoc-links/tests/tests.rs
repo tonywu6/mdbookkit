@@ -303,6 +303,12 @@ fn redacted() -> Vec<(&'static str, RedactedValue)> {
             Regex::new(r"\.tmp[A-Za-z0-9]+").unwrap().into(),
         ),
         (
+            "[CRATE_HASH]",
+            Regex::new(r"/(?<redacted>[a-z0-9]+?)/out\b")
+                .unwrap()
+                .into(),
+        ),
+        (
             "[BUILD_HASH]",
             Regex::new(r"/lib.+?-(?<redacted>[a-z0-9]+?)\.rmeta")
                 .unwrap()
