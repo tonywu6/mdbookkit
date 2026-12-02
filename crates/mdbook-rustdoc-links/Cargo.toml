@@ -12,7 +12,6 @@ repository.workspace = true
 categories = ["text-processing", "development-tools", "command-line-utilities"]
 description = "mdBook preprocessor to support intra-doc links"
 documentation = "https://docs.tonywu.dev/mdbookkit/rustdoc-links"
-homepage = "https://docs.tonywu.dev/mdbookkit/rustdoc-links"
 keywords = ["mdbook", "markdown", "documentation", "rust-analyzer", "rustdoc"]
 readme = "README.md"
 
