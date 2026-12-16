@@ -167,8 +167,6 @@ impl<'a> LinkTracker<'a> {
             .expect_fmt();
         }
 
-        debug!("rustdoc input:\n{input}");
-
         if empty { None } else { Some(input) }
     }
 
@@ -430,10 +428,9 @@ fn resolve_url(base: &BaseDir, output: &BuildOutput<'_>, href: &str) -> Result<U
     }
 
     let (name, version, href) = if let Some(href) = href.strip_prefix("../")
-        && let Some((lib, _)) = href.split_once('/')
-        && let Some(package) = output.crates.get(lib)
+        && let Some((crate_name, _)) = href.split_once('/')
+        && let Some(Package { name, version, .. }) = output.packages.get(crate_name)
     {
-        let Package { name, version, .. } = &output.metadata[package];
         (name, version, href)
     } else {
         bail!("unsupported link format")

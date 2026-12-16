@@ -49,6 +49,7 @@ test_case![workspace_all, exit(0)];
 test_case![multi_stage, exit(0)];
 test_case![packages_dev, exit(0)];
 test_case![diagnostics_order, exit(0)];
+test_case![build_dir_v2_duplicate_deps, exit(0)];
 
 test_case![packages_invalid, exit(101)];
 test_case![packages_empty_list, exit(101)];
