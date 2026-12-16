@@ -35,7 +35,7 @@ body {
 }
 
 .content {
-  word-wrap: break-word;
+  overflow-wrap: break-word;
 
   pre > code {
     padding: 0.6rem;
