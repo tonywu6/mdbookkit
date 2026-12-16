@@ -14,12 +14,11 @@ documentation = "https://docs.tonywu.dev/mdbookkit/"
 readme = "README.md"
 
 [dependencies]
-annotate-snippets = "0.12.16"
+annotate-snippets = "0.12.18"
 anyhow = { workspace = true }
 bon = { workspace = true }
 camino = { workspace = true, features = ["serde1"] }
-clap = { workspace = true }
-console = { version = "0.16.4" }
+console = { version = "0.16.8" }
 indicatif = { workspace = true }
 mdbook-markdown = { workspace = true }
 mdbook-preprocessor = { workspace = true }
@@ -32,6 +31,3 @@ toml = { workspace = true }
 tracing = { workspace = true }
 tracing-subscriber = { workspace = true, features = ["env-filter"] }
 url = { workspace = true }
-
-[features]
-_testing = ["annotate-snippets/testing-colors"]

@@ -41,7 +41,7 @@ impl TryFrom<BookToml<'_>> for Config {
 
             struct RepoUrl(gix_url::Url);
             impl_deserialize_from_str!(RepoUrl, "a remote URL", |s| {
-                Ok(Self(gix_url::parse(s.into())?))
+                Ok(Self(gix_url::parse(s)?))
             });
 
             let repo_url = if options.repo_url_template.template.is_none() {
