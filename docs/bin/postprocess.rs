@@ -214,7 +214,8 @@ pub fn run() -> Result<()> {
                 Ok(())
             }))
             .append_element_content_handler(element!(r#"meta[name="description"]"#, |elem| {
-                let meta = jinja.get_template("index.html").unwrap().render(&ctx)?;
+                let ctx = minijinja::value::Serde(&ctx);
+                let meta = jinja.get_template("index.html").unwrap().render(ctx)?;
                 elem.set_attribute("content", &og_description)?;
                 elem.before(&meta, ContentType::Html);
                 Ok(())

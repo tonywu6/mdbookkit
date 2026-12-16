@@ -13,34 +13,34 @@ members = ["crates/*", "scripts/*", "docs"]
 resolver = "3"
 
 [workspace.dependencies]
-anyhow = "1.0.103"
-bon = "3.9.3"
-camino = "1.2.4"
+anyhow = "1.0.105"
+bon = "3.10.3"
+camino = "1.2.6"
 cargo-run-bin = { version = "=1.7.5", default-features = false }
-clap = { version = "4.6.1", features = ["derive"] }
+clap = { version = "4.6.10", features = ["derive"] }
 indicatif = "0.18.6"
-lol_html = "3.0.0"
+lol_html = "3.0.3"
 mdbook-markdown = { version = "0.5.4" }
 mdbook-preprocessor = { version = "0.5.4" }
 mdbookkit = { path = "crates/mdbookkit", version = "3" }
 mdbookkit-testing = { path = "crates/mdbookkit-testing" }
-minijinja = "2.21.0"
 percent-encoding = "2.3.2"
-pulldown-cmark-to-cmark = "22.0.0"
+pulldown-cmark-to-cmark = "22.0.3"
+# TODO: ^ massive breaking changes in v23
 serde = { version = "1", features = ["derive"] }
-serde_json = "1.0.150"
+serde_json = "1.0.157"
 shlex = "2.0.1"
 snapbox = "1.2.2"
 tap = "=1.0.1"
 tempfile = "3.27.0"
-toml = "1.1.2"
-tracing = "0.1.44"
-tracing-subscriber = "0.3.23"
-url = "2.5.8"
+toml = "1.2.3"
+tracing = "0.1.45"
+tracing-subscriber = "0.3.24"
+url = "2.5.9"
 
 [workspace.metadata.bin]
-cargo-llvm-cov = { version = "0.8.7" }
-cargo-nextest = { version = "0.9.140" }
+cargo-llvm-cov = { version = "0.9.4" }
+cargo-nextest = { version = "0.9.150" }
 mdbook = { version = "0.5.4" }
 
 [profile.dev.package.mdbookkit-docs]

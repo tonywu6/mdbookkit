@@ -466,7 +466,7 @@ fn find_git_remote<'a>(
             }
         };
         debug!("found {repo:?} via remote {remote:?}");
-        gix_url::parse(repo.into())
+        gix_url::parse(repo)
             .inspect(|u| debug!("parsed as {u:?}"))
             .with_context(|| format!("could not parse the remote URL of {remote:?}"))?
             .pipe(RepoSource::Remote)

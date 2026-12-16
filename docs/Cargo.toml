@@ -12,7 +12,7 @@ repository.workspace = true
 anyhow = { workspace = true }
 camino = { workspace = true }
 clap = { workspace = true }
-glob = "0.3.3"
+glob = "0.3.4"
 heck = "0.5.0"
 image = { version = "0.25.10", features = [
   "png",
@@ -21,7 +21,7 @@ image = { version = "0.25.10", features = [
 lol_html = { workspace = true }
 mdbook-markdown = { workspace = true }
 mdbookkit = { workspace = true }
-minijinja = { workspace = true }
+minijinja = { version = "3.1.0", features = ["serde"] }
 serde = { workspace = true }
 serde_json = { workspace = true }
 tap = { workspace = true }
