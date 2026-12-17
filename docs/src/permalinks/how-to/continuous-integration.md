@@ -56,7 +56,7 @@ release builds), then you should configure your workflow to fetch tags. For exam
 GitHub Actions, this can be done with the `fetch-tags` option[^fetch-tags].
 
 ```diff yaml
-  - uses: actions/checkout@v6
+  - uses: actions/checkout@v7
 +   with:
 +     fetch-depth: 0
 +     fetch-tags: true
@@ -77,7 +77,7 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           # make sure tags are fetched as well
           # see also https://github.com/actions/checkout/issues/1471
