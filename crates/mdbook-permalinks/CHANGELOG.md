@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## 3.0.3
+
+[Code changes from v3.0.2 to v3.0.3](https://github.com/tonywu6/mdbookkit/compare/mdbook-permalinks-v3.0.2...mdbook-permalinks-v3.0.3)
+
 ## 3.0.2
 
 [Code changes from v3.0.1 to v3.0.2](https://github.com/tonywu6/mdbookkit/compare/mdbook-permalinks-v3.0.1...mdbook-permalinks-v3.0.2)

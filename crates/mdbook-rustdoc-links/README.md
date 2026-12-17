@@ -41,9 +41,9 @@ collections. [^1]
 
 <figure class="fig-text">
 
-The [`option`](https://doc.rust-lang.org/1.97.1/core/option/index.html "mod core::option") and [`result`](https://doc.rust-lang.org/1.97.1/core/result/index.html "mod core::result") modules define optional and
-error-handling types, [`Option<T>`](https://doc.rust-lang.org/1.97.1/core/option/enum.Option.html "enum core::option::Option") and [`Result<T, E>`](https://doc.rust-lang.org/1.97.1/core/result/enum.Result.html "enum core::result::Result"). The [`iter`](https://doc.rust-lang.org/1.97.1/core/iter/index.html "mod core::iter") module
-defines Rust's iterator trait, [`Iterator`](https://doc.rust-lang.org/1.97.1/core/iter/traits/iterator/trait.Iterator.html "trait core::iter::traits::iterator::Iterator"), which works with the `for` loop to access
+The [`option`](https://doc.rust-lang.org/1.100.1/core/option/index.html "mod core::option") and [`result`](https://doc.rust-lang.org/1.100.1/core/result/index.html "mod core::result") modules define optional and
+error-handling types, [`Option<T>`](https://doc.rust-lang.org/1.100.1/core/option/enum.Option.html "enum core::option::Option") and [`Result<T, E>`](https://doc.rust-lang.org/1.100.1/core/result/enum.Result.html "enum core::result::Result"). The [`iter`](https://doc.rust-lang.org/1.100.1/core/iter/index.html "mod core::iter") module
+defines Rust's iterator trait, [`Iterator`](https://doc.rust-lang.org/1.100.1/core/iter/traits/iterator/trait.Iterator.html "trait core::iter::traits::iterator::Iterator"), which works with the `for` loop to access
 collections. [^1]
 
 </figure>
@@ -52,7 +52,7 @@ Should you want to refactor your code, the preprocessor also checks your links, 
 can keep them up-to-date.
 
 <figure>
-  <img src="https://github.com/tonywu6/mdbookkit/raw/9fee25e50b174d4a456cad976f744198498d53ff/crates/mdbook-rustdoc-links/tests/book_homepage/stderr/data.svg">
+  <img src="https://github.com/tonywu6/mdbookkit/raw/87368b4854925187cf0c9f6c90a4efdae5620c0f/crates/mdbook-rustdoc-links/tests/book_homepage/stderr/data.svg">
 </figure>
 
 ## Overview
@@ -85,8 +85,8 @@ Happy linking!
 
 ## License
 
-This project is released under the [Apache 2.0 License](https://github.com/tonywu6/mdbookkit/tree/9fee25e50b174d4a456cad976f744198498d53ff/LICENSE-APACHE.md) and the
-[MIT License](https://github.com/tonywu6/mdbookkit/tree/9fee25e50b174d4a456cad976f744198498d53ff/LICENSE-MIT.md).
+This project is released under the [Apache 2.0 License](https://github.com/tonywu6/mdbookkit/tree/87368b4854925187cf0c9f6c90a4efdae5620c0f/LICENSE-APACHE.md) and the
+[MIT License](https://github.com/tonywu6/mdbookkit/tree/87368b4854925187cf0c9f6c90a4efdae5620c0f/LICENSE-MIT.md).
 
 [^1]: Text adapted from [<cite>A Tour of The Rust Standard Library</cite>][tour]
 
