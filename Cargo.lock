@@ -1050,7 +1050,7 @@ dependencies = [
 
 [[package]]
 name = "mdbook-permalinks"
-version = "3.0.2"
+version = "3.0.3"
 dependencies = [
  "anyhow",
  "clap",
@@ -1083,7 +1083,7 @@ dependencies = [
 
 [[package]]
 name = "mdbook-rustdoc-links"
-version = "3.0.2"
+version = "3.0.3"
 dependencies = [
  "anyhow",
  "cargo_metadata",
@@ -1109,7 +1109,7 @@ dependencies = [
 
 [[package]]
 name = "mdbookkit"
-version = "3.0.0"
+version = "3.0.1"
 dependencies = [
  "annotate-snippets",
  "anyhow",
