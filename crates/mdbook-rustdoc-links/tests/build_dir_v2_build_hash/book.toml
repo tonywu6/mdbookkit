@@ -1,0 +1,10 @@
+[preprocessor.rustdoc-links.build]
+packages = ["sims4-sp14"]
+preludes = ["sims4_sp14::*"]
+
+[output.markdown]
+
+[build]
+build-dir = "dist"
+create-missing = false
+use-default-preprocessors = true

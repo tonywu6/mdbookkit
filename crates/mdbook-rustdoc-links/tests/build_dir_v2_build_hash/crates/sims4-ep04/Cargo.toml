@@ -1,0 +1,14 @@
+[package]
+edition = "2024"
+name = "sims4-ep04"
+publish = false
+version = "0.1.0"
+
+[dependencies]
+sims4 = { path = "../sims4", features = ["neighborhood"] }
+
+[lib]
+proc-macro = true
+
+[lints]
+cargo.unused_dependencies = "allow"
