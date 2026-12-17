@@ -1,6 +1,7 @@
 use std::{
     collections::{BTreeSet, HashMap, HashSet},
     fmt::{Debug, Write as _},
+    hash::{DefaultHasher, Hash, Hasher},
     io::{BufRead, BufReader, Write as _},
     path::Path,
     process::{self, Command},
@@ -162,7 +163,7 @@ fn run_builder(
     debug!("resolved path mappings: {path_mapper:#?}");
     drop(ticker);
 
-    let mut artifacts = CargoRecorder::new(path_mapper);
+    let mut artifacts = CompilerArtifacts::new(path_mapper);
 
     let proc = cargo
         .command("doc")
@@ -233,54 +234,35 @@ fn run_builder(
 
         rustdoc.args(&rustdoc_args);
 
-        let mut library_paths = HashSet::new();
-        let mut packages = HashMap::new();
+        let selected = artifacts.select(&metadata, &target);
 
-        let mut temp_crate = 0;
-        macro_rules! temp_crate {
-            () => {
-                format!("temporary_crate_{temp_crate}")
-            };
+        let temp_crate = {
+            let mut hasher = DefaultHasher::new();
+            selected.extern_crates.hash(&mut hasher);
+            for path in selected.library_paths.iter() {
+                path.hash(&mut hasher);
+            }
+            format!("temporary_crate_{:x}", hasher.finish())
+        };
+
+        for dir in selected.library_paths {
+            rustdoc.arg("-L").arg(format!("dependency={dir}"));
         }
 
-        for Artifacts {
-            package_id,
-            crate_name,
-            lib,
-            doc,
-        } in artifacts.files(&target)
-        {
-            packages.insert(crate_name, &metadata[package_id]);
-
-            if crate_name == temp_crate!() {
-                temp_crate += 1;
-            }
-
-            if let Some(dir) = lib.parent()
-                && !library_paths.contains(dir)
-            {
-                library_paths.insert(dir.to_owned());
-            }
-
-            if let Some(doc) = doc.as_ref().and_then(|dir| dir.parent()) {
-                // very important: rustc crate name != cargo package name
-
-                symlink_dir_all(doc, tempdir.path().join(crate_name))
-                    .with_path_debug(doc.as_std_path())
-                    .context("failed to locate doc artifacts expected at:")
-                    .or_else(emit_warning!())
-                    .ok();
-
-                rustdoc.arg("--extern").arg(format!("{crate_name}={lib}"));
-            }
+        for (crate_name, lib) in selected.extern_crates {
+            rustdoc.arg("--extern").arg(format!("{crate_name}={lib}"));
         }
 
-        for path in library_paths {
-            rustdoc.arg("-L").arg(format!("dependency={path}"));
+        for (crate_name, dir) in selected.doc_dirs {
+            symlink_dir_all(&dir, tempdir.path().join(crate_name))
+                .with_path_debug(dir.as_std_path())
+                .context("failed to locate doc artifacts expected at:")
+                .or_else(emit_warning!())
+                .ok();
         }
 
         let mut rustdoc = rustdoc
-            .options("--crate-name", [temp_crate!()])
+            .options("--crate-name", [&temp_crate])
             .runner(&cargo.runner)
             .current_dir(manifest_dir)
             .run();
@@ -359,9 +341,9 @@ fn run_builder(
 
         let output = BuildOutput {
             metadata: &metadata,
-            packages,
+            packages: selected.packages,
             stdout: {
-                let path = tempdir.path().join(temp_crate!()).join("index.html");
+                let path = tempdir.path().join(temp_crate).join("index.html");
                 std::fs::read_to_string(&path)
                     .with_path_debug(&path)
                     .context("failed to read from `rustdoc` output from file")
@@ -428,7 +410,7 @@ impl BuildCounter {
 
 pub struct BuildOutput<'a> {
     pub metadata: &'a cargo_metadata::Metadata,
-    pub packages: HashMap<&'a str, &'a cargo_metadata::Package>,
+    pub packages: HashMap<String, &'a cargo_metadata::Package>,
     pub stdout: String,
     pub stderr: Vec<Diagnostic>,
     pub target: Option<TargetTriple>,
@@ -436,67 +418,104 @@ pub struct BuildOutput<'a> {
 
 type TargetTriple = Arc<str>;
 
-struct CargoRecorder {
-    paths: PathMapper,
-    targets: BTreeSet<TargetTriple>,
-    crate_names: HashMap<PackageId, String>,
-    libs: HashMap<PackageId, ArtifactMap>,
-    docs: HashMap<PackageId, ArtifactMap>,
+struct CompilerArtifacts {
+    lib_outputs: HashMap<Option<TargetTriple>, Vec<Artifact>>,
+    doc_outputs: HashMap<Option<TargetTriple>, Vec<Artifact>>,
+    path_mapper: PathMapper,
     term: CargoProgress,
 }
 
-#[derive(Default)]
-struct ArtifactMap(HashMap<Option<TargetTriple>, Utf8PathBuf>);
-
-struct Artifacts<'a> {
-    package_id: &'a PackageId,
-    crate_name: &'a str,
-    lib: Utf8PathBuf,
-    doc: Option<Utf8PathBuf>,
+struct Artifact {
+    package_id: PackageId,
+    crate_name: String,
+    file_path: Utf8PathBuf,
 }
 
-impl CargoRecorder {
-    fn new(paths: PathMapper) -> Self {
+#[derive(Default)]
+struct SelectedArtifacts<'a> {
+    packages: HashMap<String, &'a cargo_metadata::Package>,
+    library_paths: HashSet<Utf8PathBuf>,
+    extern_crates: Vec<(String, Utf8PathBuf)>,
+    doc_dirs: Vec<(String, Utf8PathBuf)>,
+}
+
+impl CompilerArtifacts {
+    fn new(path_mapper: PathMapper) -> Self {
         Self {
-            paths,
-            targets: Default::default(),
-            crate_names: Default::default(),
-            libs: Default::default(),
-            docs: Default::default(),
+            lib_outputs: Default::default(),
+            doc_outputs: Default::default(),
+            path_mapper,
             term: Default::default(),
         }
     }
 
-    fn files(&'_ self, target: &Option<TargetTriple>) -> impl Iterator<Item = Artifacts<'_>> {
-        self.libs.iter().filter_map(|(package_id, files)| {
-            let crate_name = self.crate_names.get(package_id)?;
-
-            let lib = files.get(target)?;
-            let lib = self.paths.lib_path(lib);
-
-            let doc = (self.docs.get(package_id)).and_then(|files| files.get(target));
-            let doc = doc.map(|path| self.paths.doc_path(path));
-
-            Some(Artifacts {
-                package_id,
-                crate_name,
-                lib,
-                doc,
+    fn select<'a>(
+        &self,
+        metadata: &'a cargo_metadata::Metadata,
+        target: &Option<TargetTriple>,
+    ) -> SelectedArtifacts<'a> {
+        let doc_dirs = (self.doc_outputs.get(target).into_iter().flatten())
+            .filter_map(|doc| {
+                let mapped = self.path_mapper.doc_path(doc.file_path.parent()?);
+                Some((doc.crate_name.clone(), mapped))
             })
-        })
+            .collect();
+
+        let packages = (self.doc_outputs.get(target).into_iter().flatten())
+            .map(|doc| (doc.crate_name.clone(), &metadata[&doc.package_id]))
+            .collect();
+
+        let mut extern_crates = (self.doc_outputs.get(target).into_iter().flatten())
+            .map(|doc| (&doc.crate_name, None))
+            .collect::<HashMap<_, _>>();
+
+        let mut library_paths = HashSet::new();
+
+        for lib in (self.lib_outputs.get(target).into_iter().flatten())
+            .chain(self.lib_outputs.get(&None).into_iter().flatten())
+        {
+            let mapped = self.path_mapper.lib_path(&lib.file_path);
+
+            if let Some(path) = mapped.parent()
+                && !library_paths.contains(path)
+            {
+                library_paths.insert(path.to_owned());
+            }
+
+            if let Some(path) = extern_crates.get_mut(&lib.crate_name)
+                && path.is_none()
+            {
+                *path = Some(mapped);
+            }
+        }
+
+        let extern_crates = extern_crates
+            .into_iter()
+            .filter_map(|(crate_name, path)| Some((crate_name.clone(), path?)))
+            .collect();
+
+        SelectedArtifacts {
+            library_paths,
+            extern_crates,
+            doc_dirs,
+            packages,
+        }
     }
 
-    fn targets(&self, specified: &[String]) -> Vec<Option<TargetTriple>> {
-        if self.targets.is_empty() {
+    fn targets(&self, selected: &[String]) -> Vec<Option<TargetTriple>> {
+        let mut recorded = (self.lib_outputs.keys())
+            .chain(self.doc_outputs.keys())
+            .filter_map(Option::as_ref)
+            .collect::<HashSet<_>>()
+            .into_iter()
+            .collect::<Vec<_>>();
+        if recorded.is_empty() {
             vec![None]
         } else {
-            let mut targets = self.targets.iter().cloned().map(Some).collect::<Vec<_>>();
-            targets.sort_by(|t1, t2| {
-                let t1 = t1.as_deref().expect("mapped to Some(..)");
-                let t2 = t2.as_deref().expect("mapped to Some(..)");
+            recorded.sort_by(|t1, t2| {
                 match (
-                    specified.iter().position(|s| *s == t1),
-                    specified.iter().position(|s| *s == t2),
+                    selected.iter().position(|s| **s == ***t1),
+                    selected.iter().position(|s| **s == ***t2),
                 ) {
                     (Some(o1), Some(o2)) => o1.cmp(&o2),
                     (Some(_), None) => std::cmp::Ordering::Less,
@@ -504,7 +523,7 @@ impl CargoRecorder {
                     (None, None) => std::cmp::Ordering::Equal,
                 }
             });
-            targets
+            recorded.iter().copied().cloned().map(Some).collect()
         }
     }
 
@@ -602,74 +621,55 @@ impl CargoRecorder {
             _ => return,
         }
 
-        self.crate_names.insert(package_id.clone(), name);
-
         for path in filenames {
-            self.update_file(package_id.clone(), &path)
+            self.update_file(package_id.clone(), name.clone(), &path)
                 .context("error while collecting compiler artifacts")
                 .or_else(emit_warning!())
                 .ok();
         }
     }
 
-    fn update_file(&mut self, id: PackageId, path: &Utf8Path) -> Result<()> {
-        let path = self.paths.relative_path(path)?;
+    fn update_file(
+        &mut self,
+        package_id: PackageId,
+        crate_name: String,
+        file_path: &Utf8Path,
+    ) -> Result<()> {
+        let file_path = self.path_mapper.relative_path(file_path)?;
 
-        match path.extension() {
-            Some("html") if path.file_name() == Some("index.html") => {
-                let target = (path.components())
+        let artifact = || Artifact {
+            package_id,
+            crate_name,
+            file_path: file_path.to_owned(),
+        };
+
+        match file_path.extension() {
+            Some("html") if file_path.file_name() == Some("index.html") => {
+                let target = (file_path.components())
                     .nth_back(3)
-                    .map(|dir| self.put_target(dir.as_str()));
+                    .map(|dir| dir.as_str().into());
 
-                (self.docs.entry(id).or_default().0).insert(target, path.to_owned());
+                self.doc_outputs.entry(target).or_default().push(artifact());
             }
 
-            Some(kind @ ("rmeta" | "rlib" | "so" | "dylib" | "dll")) => {
-                let target = match path.parent().and_then(|dir| dir.file_name()) {
+            Some("rmeta" | "rlib" | "so" | "dylib" | "dll") => {
+                let target = match file_path.parent().and_then(|dir| dir.file_name()) {
                     // build dir v2
                     // https://blog.rust-lang.org/2026/03/13/call-for-testing-build-dir-layout-v2/
-                    Some("out") => path.components().nth_back(6),
+                    Some("out") => file_path.components().nth_back(6),
                     // build dir v1
-                    Some("deps") => path.components().nth_back(3),
-                    _ => bail!("unsupported path pattern {path:?}"),
+                    Some("deps") => file_path.components().nth_back(3),
+                    _ => bail!("unsupported path pattern {file_path:?}"),
                 }
-                .map(|dir| self.put_target(dir.as_str()));
+                .map(|dir| dir.as_str().into());
 
-                if kind == "rmeta" {
-                    (self.libs.entry(id).or_default().0)
-                        .entry(target)
-                        .or_insert_with(|| path.to_owned());
-                } else {
-                    (self.libs.entry(id).or_default().0).insert(target, path.to_owned());
-                }
+                self.lib_outputs.entry(target).or_default().push(artifact());
             }
 
             _ => {}
         }
 
         Ok(())
-    }
-
-    fn put_target(&mut self, target: &str) -> TargetTriple {
-        if let Some(target) = self.targets.get(target) {
-            target.clone()
-        } else {
-            let target = Arc::<str>::from(target);
-            self.targets.insert(target.clone());
-            target
-        }
-    }
-}
-
-impl ArtifactMap {
-    fn get(&self, target: &Option<TargetTriple>) -> Option<&Utf8PathBuf> {
-        if let Some(path) = self.0.get(target) {
-            Some(path)
-        } else if target.is_some() {
-            self.0.get(&None)
-        } else {
-            None
-        }
     }
 }
 
@@ -1166,49 +1166,38 @@ pub fn symlink_dir_all(source: impl AsRef<Path>, target: impl AsRef<Path>) -> Re
     }
 }
 
-impl CargoRecorder {
+impl CompilerArtifacts {
     fn debug(&self, metadata: &cargo_metadata::Metadata) -> impl Debug {
         std::fmt::from_fn(|f| {
-            let mut f = f.debug_struct("CompilerOutput");
+            let mut f = f.debug_struct("CompilerArtifacts");
 
             let Self {
-                paths,
-                crate_names,
-                targets,
-                libs,
-                docs,
+                lib_outputs,
+                doc_outputs,
+                path_mapper,
                 term: _,
             } = self;
 
-            let crates = std::fmt::from_fn(|f| {
-                let mut items = crate_names
-                    .iter()
-                    .map(|(id, name)| (name, &id.repr))
-                    .collect::<Vec<_>>();
-                items.sort();
-                f.debug_map().entries(items).finish()
-            });
-
             return f
-                .field("targets", &targets)
-                .field("crates", &crates)
-                .field("libs", &sorted_artifacts(libs, metadata))
-                .field("docs", &sorted_artifacts(docs, metadata))
-                .field("paths", paths)
+                .field("libs", &sorted_artifacts(lib_outputs, metadata))
+                .field("docs", &sorted_artifacts(doc_outputs, metadata))
+                .field("paths", path_mapper)
                 .finish_non_exhaustive();
 
             fn sorted_artifacts(
-                map: &HashMap<PackageId, ArtifactMap>,
+                map: &HashMap<Option<TargetTriple>, Vec<Artifact>>,
                 metadata: &cargo_metadata::Metadata,
             ) -> impl Debug {
-                std::fmt::from_fn(|f| {
+                std::fmt::from_fn(move |f| {
                     let mut f = f.debug_map();
                     let mut items = map
                         .iter()
-                        .flat_map(|(id, files)| {
-                            let cargo_metadata::Package { name, version, .. } = &metadata[id];
-                            (files.0.iter())
-                                .map(move |(target, file)| (name, version, target, file))
+                        .flat_map(|(target, artifacts)| {
+                            artifacts.iter().map(move |artifact| {
+                                let cargo_metadata::Package { name, version, .. } =
+                                    &metadata[&artifact.package_id];
+                                (name, version, target, &artifact.file_path)
+                            })
                         })
                         .collect::<Vec<_>>();
                     items.sort();

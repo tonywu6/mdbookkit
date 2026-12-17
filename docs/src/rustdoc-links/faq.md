@@ -1,6 +1,6 @@
 # Common/Known issues
 
-## "no item ... in module `temporary_crate_0`"
+## "no item ... in module `temporary_crate_...`"
 
 This warning could appear if you try to use the `crate::*` or `self::*` notation to link
 to an item in your project, but you have not properly configured the preprocessor.

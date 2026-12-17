@@ -8,7 +8,7 @@ warning: unresolved link to `crate::func`
  --> index.md:9:5
   |
 9 | - [`crate::func`]
-  |     ^^^^^^^^^^^ no item named `func` in module `temporary_crate_0`
+  |     ^^^^^^^^^^^ no item named `func` in module `temporary_crate_[TEMPORARY_CRATE_HASH]`
   |
   = note: in order to resolve links, the preprocessor creates a temporary crate;
           the following prelude has been implicitly added to the temporary crate:

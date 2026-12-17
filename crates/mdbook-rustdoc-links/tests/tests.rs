@@ -305,7 +305,7 @@ fn redacted() -> Vec<(&'static str, RedactedValue)> {
             Regex::new(r"\.tmp[A-Za-z0-9]+").unwrap().into(),
         ),
         (
-            "[CRATE_HASH]",
+            "[BUILD_CONFIG_HASH]",
             Regex::new(r"/(?<redacted>[a-z0-9]+?)/out\b")
                 .unwrap()
                 .into(),
@@ -330,5 +330,11 @@ fn redacted() -> Vec<(&'static str, RedactedValue)> {
                 .unwrap()
                 .into(),
         ), // windows
+        (
+            "[TEMPORARY_CRATE_HASH]",
+            Regex::new(r"temporary_crate_(?<redacted>[0-9a-f]+)")
+                .unwrap()
+                .into(),
+        ),
     ]
 }

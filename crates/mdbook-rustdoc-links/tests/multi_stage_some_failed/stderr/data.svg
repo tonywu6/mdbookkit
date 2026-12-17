@@ -78,7 +78,7 @@
 </tspan>
     <tspan x="10px" y="514px"><tspan class="fg-bright-blue bold">2</tspan><tspan> </tspan><tspan class="fg-bright-blue bold">|</tspan><tspan> - [`</tspan><tspan class="fg-yellow bold">crate::arm64_only</tspan><tspan>`]</tspan>
 </tspan>
-    <tspan x="10px" y="532px"><tspan>  </tspan><tspan class="fg-bright-blue bold">|</tspan><tspan>     </tspan><tspan class="fg-yellow bold">^^^^^^^^^^^^^^^^^</tspan><tspan> </tspan><tspan class="fg-yellow bold">no item named `arm64_only` in module `temporary_crate_0`</tspan>
+    <tspan x="10px" y="532px"><tspan>  </tspan><tspan class="fg-bright-blue bold">|</tspan><tspan>     </tspan><tspan class="fg-yellow bold">^^^^^^^^^^^^^^^^^</tspan><tspan> </tspan><tspan class="fg-yellow bold">no item named `arm64_only` in module `temporary_crate_[TEMPORARY_CRATE_HASH]`</tspan>
 </tspan>
     <tspan x="10px" y="550px"><tspan>  </tspan><tspan class="fg-bright-blue bold">|</tspan>
 </tspan>

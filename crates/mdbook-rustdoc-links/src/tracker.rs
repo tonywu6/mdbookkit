@@ -929,7 +929,7 @@ impl<'a> IssueReportContext<'a> {
                 let help1 =
                     format!("try specifying the crate name instead of `{specifies_crate}::`");
                 let help2 = "or use the `build.preludes` option to introduce this item into scope";
-                let help3 = doc_link!(see = "faq#no-item--in-module-temporary_crate_0");
+                let help3 = doc_link!(see = "faq#no-item--in-module-temporary_crate_");
                 report
                     .note(Note::help(help1))
                     .note(Note::help(help2))

@@ -2,11 +2,11 @@ warning: unresolved link to `crate::DATA`
  --> index.md:1:5
   |
 1 | - [`crate::DATA`]
-  |     ^^^^^^^^^^^ no item named `DATA` in module `temporary_crate_0`
+  |     ^^^^^^^^^^^ no item named `DATA` in module `temporary_crate_[TEMPORARY_CRATE_HASH]`
   |
   = help: try specifying the crate name instead of `crate::`
   = help: or use the `build.preludes` option to introduce this item into scope
-  = help: for more info, see https://docs.tonywu.dev/mdbookkit/rustdoc-links/faq#no-item--in-module-temporary_crate_0
+  = help: for more info, see https://docs.tonywu.dev/mdbookkit/rustdoc-links/faq#no-item--in-module-temporary_crate_
   = note: in order to resolve links, the preprocessor creates a temporary crate;
           a prelude was not implicitly added to the temporary crate because:
           the default workspace member is not a library

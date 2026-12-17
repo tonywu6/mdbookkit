@@ -26,7 +26,7 @@ warning: unresolved link to `crate::arm64_only`
  --> index.md:2:5
   |
 2 | - [`crate::arm64_only`]
-  |     ^^^^^^^^^^^^^^^^^ no item named `arm64_only` in module `temporary_crate_0`
+  |     ^^^^^^^^^^^^^^^^^ no item named `arm64_only` in module `temporary_crate_[TEMPORARY_CRATE_HASH]`
   |
   = note: the following options have been specified, which may have affected link resolution:
           - build.targets
