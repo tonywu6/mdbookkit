@@ -339,15 +339,15 @@
 </tspan>
     <tspan x="10px" y="2854px"><tspan class="fg-magenta">TRACE</tspan><tspan> </tspan><tspan class="bold">mdbook-rustdoc-links</tspan><tspan>:</tspan><tspan class="bold">build</tspan><tspan>: CompilerArtifacts {</tspan>
 </tspan>
-    <tspan x="10px" y="2872px"><tspan>    libs: {</tspan>
+    <tspan x="10px" y="2872px"><tspan>    docs: {</tspan>
 </tspan>
-    <tspan x="10px" y="2890px"><tspan>        "debug_logs 0.1.0 [aarch64-unknown-linux-gnu]": "aarch64-unknown-linux-gnu/debug/build/debug_logs/[BUILD_CONFIG_HASH]/out/libdebug_logs-[BUILD_HASH].rmeta",</tspan>
+    <tspan x="10px" y="2890px"><tspan>        "debug_logs 0.1.0 [aarch64-unknown-linux-gnu]": "aarch64-unknown-linux-gnu/doc/debug_logs/index.html",</tspan>
 </tspan>
     <tspan x="10px" y="2908px"><tspan>    },</tspan>
 </tspan>
-    <tspan x="10px" y="2926px"><tspan>    docs: {</tspan>
+    <tspan x="10px" y="2926px"><tspan>    libs: {</tspan>
 </tspan>
-    <tspan x="10px" y="2944px"><tspan>        "debug_logs 0.1.0 [aarch64-unknown-linux-gnu]": "aarch64-unknown-linux-gnu/doc/debug_logs/index.html",</tspan>
+    <tspan x="10px" y="2944px"><tspan>        "debug_logs 0.1.0 [aarch64-unknown-linux-gnu]": "aarch64-unknown-linux-gnu/debug/build/debug_logs/[BUILD_CONFIG_HASH]/out/libdebug_logs-[BUILD_HASH].rmeta",</tspan>
 </tspan>
     <tspan x="10px" y="2962px"><tspan>    },</tspan>
 </tspan>
@@ -601,15 +601,15 @@
 </tspan>
     <tspan x="10px" y="5212px"><tspan class="fg-magenta">TRACE</tspan><tspan> </tspan><tspan class="bold">mdbook-rustdoc-links</tspan><tspan>:</tspan><tspan class="bold">build</tspan><tspan>: CompilerArtifacts {</tspan>
 </tspan>
-    <tspan x="10px" y="5230px"><tspan>    libs: {</tspan>
+    <tspan x="10px" y="5230px"><tspan>    docs: {</tspan>
 </tspan>
-    <tspan x="10px" y="5248px"><tspan>        "debug_logs 0.1.0": "debug/build/debug_logs/[BUILD_CONFIG_HASH]/out/libdebug_logs-[BUILD_HASH].rmeta",</tspan>
+    <tspan x="10px" y="5248px"><tspan>        "debug_logs 0.1.0": "doc/debug_logs/index.html",</tspan>
 </tspan>
     <tspan x="10px" y="5266px"><tspan>    },</tspan>
 </tspan>
-    <tspan x="10px" y="5284px"><tspan>    docs: {</tspan>
+    <tspan x="10px" y="5284px"><tspan>    libs: {</tspan>
 </tspan>
-    <tspan x="10px" y="5302px"><tspan>        "debug_logs 0.1.0": "doc/debug_logs/index.html",</tspan>
+    <tspan x="10px" y="5302px"><tspan>        "debug_logs 0.1.0": "debug/build/debug_logs/[BUILD_CONFIG_HASH]/out/libdebug_logs-[BUILD_HASH].rmeta",</tspan>
 </tspan>
     <tspan x="10px" y="5320px"><tspan>    },</tspan>
 </tspan>

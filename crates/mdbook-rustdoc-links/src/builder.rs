@@ -471,8 +471,10 @@ impl CompilerArtifacts {
 
         let mut library_paths = HashSet::new();
 
-        for lib in (self.lib_outputs.get(target).into_iter().flatten())
-            .chain(self.lib_outputs.get(&None).into_iter().flatten())
+        for lib in (self.lib_outputs.get(&None).into_iter().flatten())
+            .chain(self.lib_outputs.get(target).into_iter().flatten())
+            // artifacts emitted later have precedence
+            .rev()
         {
             let mapped = self.path_mapper.lib_path(&lib.file_path);
 
@@ -1179,8 +1181,8 @@ impl CompilerArtifacts {
             } = self;
 
             return f
-                .field("libs", &sorted_artifacts(lib_outputs, metadata))
                 .field("docs", &sorted_artifacts(doc_outputs, metadata))
+                .field("libs", &sorted_artifacts(lib_outputs, metadata))
                 .field("paths", path_mapper)
                 .finish_non_exhaustive();
 
@@ -1190,7 +1192,7 @@ impl CompilerArtifacts {
             ) -> impl Debug {
                 std::fmt::from_fn(move |f| {
                     let mut f = f.debug_map();
-                    let mut items = map
+                    let items = map
                         .iter()
                         .flat_map(|(target, artifacts)| {
                             artifacts.iter().map(move |artifact| {
@@ -1199,8 +1201,7 @@ impl CompilerArtifacts {
                                 (name, version, target, &artifact.file_path)
                             })
                         })
-                        .collect::<Vec<_>>();
-                    items.sort();
+                        .collect::<BTreeSet<_>>();
                     for (name, version, target, file) in items {
                         let target = std::fmt::from_fn(|f| {
                             if let Some(target) = target {
