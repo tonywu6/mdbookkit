@@ -1,4 +1,4 @@
-<svg width="740px" height="632px" xmlns="http://www.w3.org/2000/svg">
+<svg width="785px" height="632px" xmlns="http://www.w3.org/2000/svg">
   <style>
     .fg { fill: #B2B2B2 }
     .bg { fill: #1A1A1A }
@@ -42,7 +42,7 @@
 </tspan>
     <tspan x="10px" y="190px"><tspan class="fg-bright-blue bold">9</tspan><tspan> </tspan><tspan class="fg-bright-blue bold">|</tspan><tspan> - [`</tspan><tspan class="fg-yellow bold">crate::func</tspan><tspan>`]</tspan>
 </tspan>
-    <tspan x="10px" y="208px"><tspan>  </tspan><tspan class="fg-bright-blue bold">|</tspan><tspan>     </tspan><tspan class="fg-yellow bold">^^^^^^^^^^^</tspan><tspan> </tspan><tspan class="fg-yellow bold">no item named `func` in module `temporary_crate_0`</tspan>
+    <tspan x="10px" y="208px"><tspan>  </tspan><tspan class="fg-bright-blue bold">|</tspan><tspan>     </tspan><tspan class="fg-yellow bold">^^^^^^^^^^^</tspan><tspan> </tspan><tspan class="fg-yellow bold">no item named `func` in module `temporary_crate_[TEMPORARY_CRATE_HASH]`</tspan>
 </tspan>
     <tspan x="10px" y="226px"><tspan>  </tspan><tspan class="fg-bright-blue bold">|</tspan>
 </tspan>

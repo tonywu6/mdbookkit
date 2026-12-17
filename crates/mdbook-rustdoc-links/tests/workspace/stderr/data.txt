@@ -8,7 +8,7 @@ warning: unresolved link to `crate::dachshund`
  --> index.md:4:5
   |
 4 | - [`crate::dachshund`]
-  |     ^^^^^^^^^^^^^^^^ no item named `dachshund` in module `temporary_crate_0`
+  |     ^^^^^^^^^^^^^^^^ no item named `dachshund` in module `temporary_crate_[TEMPORARY_CRATE_HASH]`
   |
   = note: in order to resolve links, the preprocessor creates a temporary crate;
           the following prelude has been implicitly added to the temporary crate:

@@ -153,34 +153,29 @@ DEBUG mdbook-rustdoc-links:build: resolved path mappings: PathMapper {
 TRACE mdbook-rustdoc-links:build: CompilerArtifact(Artifact { package_id: PackageId { repr: "path+file://[TEST_DIR]/debug_logs#0.1.0" }, manifest_path: "[TEST_DIR]/debug_logs/Cargo.toml", target: Target { name: "debug_logs", kind: [Lib], crate_types: [Lib], required_features: [], src_path: "[TEST_DIR]/debug_logs/src/lib.rs", edition: E2024, doctest: true, test: true, doc: true }, profile: ArtifactProfile { opt_level: "0", debuginfo: Full, debug_assertions: true, overflow_checks: true, test: false }, features: [], filenames: ["[TEST_DIR]/debug_logs/target/aarch64-unknown-linux-gnu/doc/debug_logs/index.html"], executable: None, fresh: false }) instance=1
 TRACE mdbook-rustdoc-links:build: BuildFinished(BuildFinished { success: true }) instance=1
  INFO mdbook-rustdoc-links:build:cargo-check: started instance=1 cargo check
-TRACE mdbook-rustdoc-links:build: CompilerArtifact(Artifact { package_id: PackageId { repr: "path+file://[TEST_DIR]/debug_logs#0.1.0" }, manifest_path: "[TEST_DIR]/debug_logs/Cargo.toml", target: Target { name: "debug_logs", kind: [Lib], crate_types: [Lib], required_features: [], src_path: "[TEST_DIR]/debug_logs/src/lib.rs", edition: E2024, doctest: true, test: true, doc: true }, profile: ArtifactProfile { opt_level: "0", debuginfo: Full, debug_assertions: true, overflow_checks: true, test: false }, features: [], filenames: ["[TEST_DIR]/debug_logs/target/aarch64-unknown-linux-gnu/debug/build/debug_logs/[CRATE_HASH]/out/libdebug_logs-[BUILD_HASH].rmeta"], executable: None, fresh: false }) instance=1
+TRACE mdbook-rustdoc-links:build: CompilerArtifact(Artifact { package_id: PackageId { repr: "path+file://[TEST_DIR]/debug_logs#0.1.0" }, manifest_path: "[TEST_DIR]/debug_logs/Cargo.toml", target: Target { name: "debug_logs", kind: [Lib], crate_types: [Lib], required_features: [], src_path: "[TEST_DIR]/debug_logs/src/lib.rs", edition: E2024, doctest: true, test: true, doc: true }, profile: ArtifactProfile { opt_level: "0", debuginfo: Full, debug_assertions: true, overflow_checks: true, test: false }, features: [], filenames: ["[TEST_DIR]/debug_logs/target/aarch64-unknown-linux-gnu/debug/build/debug_logs/[BUILD_CONFIG_HASH]/out/libdebug_logs-[BUILD_HASH].rmeta"], executable: None, fresh: false }) instance=1
 TRACE mdbook-rustdoc-links:build: BuildFinished(BuildFinished { success: true }) instance=1
-TRACE mdbook-rustdoc-links:build: CompilerOutput {
-    targets: {
-        "aarch64-unknown-linux-gnu",
-    },
-    crates: {
-        "debug_logs": PackageId {
-            repr: "path+file://[TEST_DIR]/debug_logs#0.1.0",
-        },
+TRACE mdbook-rustdoc-links:build: CompilerArtifacts {
+    docs: {
+        "debug_logs 0.1.0 [aarch64-unknown-linux-gnu]": "aarch64-unknown-linux-gnu/doc/debug_logs/index.html",
     },
     libs: {
-        "debug_logs [aarch64-unknown-linux-gnu]": "aarch64-unknown-linux-gnu/debug/build/debug_logs/[CRATE_HASH]/out/libdebug_logs-[BUILD_HASH].rmeta",
-    },
-    docs: {
-        "debug_logs [aarch64-unknown-linux-gnu]": "aarch64-unknown-linux-gnu/doc/debug_logs/index.html",
+        "debug_logs 0.1.0 [aarch64-unknown-linux-gnu]": "aarch64-unknown-linux-gnu/debug/build/debug_logs/[BUILD_CONFIG_HASH]/out/libdebug_logs-[BUILD_HASH].rmeta",
     },
     paths: PathMapper {
         target: "[TEST_DIR]/debug_logs/target",
     },
     ..
 } instance=1
+ INFO mdbook-rustdoc-links:build:rustdoc: started instance=1 rustdoc [aarch64-unknown-linux-gnu]
 DEBUG mdbook-rustdoc-links:build: rustdoc input:
 //! - <span mdbook-rustdoc-links>[`fancy`]</span>
 //! - <span mdbook-rustdoc-links>[`f80`]</span>
 //! - <span mdbook-rustdoc-links>[PhantomData<T>][PhantomData<T>]</span>
+
+use debug_logs::*;
+
  instance=1
- INFO mdbook-rustdoc-links:build:rustdoc: started instance=1 rustdoc [aarch64-unknown-linux-gnu]
 TRACE mdbook-rustdoc-links:build: --- rustdoc stderr
 {"$message_type":"diagnostic","message":"unresolved link to `fancy`","code":{"code":"rustdoc::broken_intra_doc_links","explanation":null},"level":"warning","spans":[{"file_name":"<anon>","byte_start":35,"byte_end":40,"line_start":1,"line_end":1,"column_start":36,"column_end":41,"is_primary":true,"text":[{"text":"//! - <span mdbook-rustdoc-links>[`fancy`]</span>","highlight_start":36,"highlight_end":41}],"label":"no item named `fancy` in scope","suggested_replacement":null,"suggestion_applicability":null,"expansion":null}],"children":[{"message":"to escape `[` and `]` characters, add '\\' before them like `\\[` or `\\]`","code":null,"level":"help","spans":[],"children":[],"rendered":null},{"message":"`#[warn(rustdoc::broken_intra_doc_links)]` on by default","code":null,"level":"note","spans":[],"children":[],"rendered":null}],"rendered":"warning: unresolved link to `fancy`\n --> <anon>:1:36/n  |\n1 | //! - <span mdbook-rustdoc-links>[`fancy`]</span>\n  |                                    ^^^^^ no item named `fancy` in scope/n  |\n  = help: to escape `[` and `]` characters, add '\\' before them like `\\[` or `\\]`\n  = note: `#[warn(rustdoc::broken_intra_doc_links)]` on by default/n\n"}
 {"$message_type":"diagnostic","message":"unresolved link to `f80`","code":{"code":"rustdoc::broken_intra_doc_links","explanation":null},"level":"warning","spans":[{"file_name":"<anon>","byte_start":85,"byte_end":88,"line_start":2,"line_end":2,"column_start":36,"column_end":39,"is_primary":true,"text":[{"text":"//! - <span mdbook-rustdoc-links>[`f80`]</span>","highlight_start":36,"highlight_end":39}],"label":"no item named `f80` in scope","suggested_replacement":null,"suggestion_applicability":null,"expansion":null}],"children":[{"message":"to escape `[` and `]` characters, add '\\' before them like `\\[` or `\\]`","code":null,"level":"help","spans":[],"children":[],"rendered":null}],"rendered":"warning: unresolved link to `f80`\n --> <anon>:2:36/n  |\n2 | //! - <span mdbook-rustdoc-links>[`f80`]</span>\n  |                                    ^^^ no item named `f80` in scope/n  |\n  = help: to escape `[` and `]` characters, add '\\' before them like `\\[` or `\\]`\n/n"}
@@ -289,32 +284,29 @@ DEBUG mdbook-rustdoc-links:build: resolved path mappings: PathMapper {
 TRACE mdbook-rustdoc-links:build: CompilerArtifact(Artifact { package_id: PackageId { repr: "path+file://[TEST_DIR]/debug_logs#0.1.0" }, manifest_path: "[TEST_DIR]/debug_logs/Cargo.toml", target: Target { name: "debug_logs", kind: [Lib], crate_types: [Lib], required_features: [], src_path: "[TEST_DIR]/debug_logs/src/lib.rs", edition: E2024, doctest: true, test: true, doc: true }, profile: ArtifactProfile { opt_level: "0", debuginfo: Full, debug_assertions: true, overflow_checks: true, test: false }, features: ["fancy"], filenames: ["[TEST_DIR]/debug_logs/target/doc/debug_logs/index.html"], executable: None, fresh: false }) instance=2
 TRACE mdbook-rustdoc-links:build: BuildFinished(BuildFinished { success: true }) instance=2
  INFO mdbook-rustdoc-links:build:cargo-check: started instance=2 cargo check
-TRACE mdbook-rustdoc-links:build: CompilerArtifact(Artifact { package_id: PackageId { repr: "path+file://[TEST_DIR]/debug_logs#0.1.0" }, manifest_path: "[TEST_DIR]/debug_logs/Cargo.toml", target: Target { name: "debug_logs", kind: [Lib], crate_types: [Lib], required_features: [], src_path: "[TEST_DIR]/debug_logs/src/lib.rs", edition: E2024, doctest: true, test: true, doc: true }, profile: ArtifactProfile { opt_level: "0", debuginfo: Full, debug_assertions: true, overflow_checks: true, test: false }, features: ["fancy"], filenames: ["[TEST_DIR]/debug_logs/target/debug/build/debug_logs/[CRATE_HASH]/out/libdebug_logs-[BUILD_HASH].rmeta"], executable: None, fresh: false }) instance=2
+TRACE mdbook-rustdoc-links:build: CompilerArtifact(Artifact { package_id: PackageId { repr: "path+file://[TEST_DIR]/debug_logs#0.1.0" }, manifest_path: "[TEST_DIR]/debug_logs/Cargo.toml", target: Target { name: "debug_logs", kind: [Lib], crate_types: [Lib], required_features: [], src_path: "[TEST_DIR]/debug_logs/src/lib.rs", edition: E2024, doctest: true, test: true, doc: true }, profile: ArtifactProfile { opt_level: "0", debuginfo: Full, debug_assertions: true, overflow_checks: true, test: false }, features: ["fancy"], filenames: ["[TEST_DIR]/debug_logs/target/debug/build/debug_logs/[BUILD_CONFIG_HASH]/out/libdebug_logs-[BUILD_HASH].rmeta"], executable: None, fresh: false }) instance=2
 TRACE mdbook-rustdoc-links:build: BuildFinished(BuildFinished { success: true }) instance=2
-TRACE mdbook-rustdoc-links:build: CompilerOutput {
-    targets: {},
-    crates: {
-        "debug_logs": PackageId {
-            repr: "path+file://[TEST_DIR]/debug_logs#0.1.0",
-        },
+TRACE mdbook-rustdoc-links:build: CompilerArtifacts {
+    docs: {
+        "debug_logs 0.1.0": "doc/debug_logs/index.html",
     },
     libs: {
-        "debug_logs [*]": "debug/build/debug_logs/[CRATE_HASH]/out/libdebug_logs-[BUILD_HASH].rmeta",
-    },
-    docs: {
-        "debug_logs [*]": "doc/debug_logs/index.html",
+        "debug_logs 0.1.0": "debug/build/debug_logs/[BUILD_CONFIG_HASH]/out/libdebug_logs-[BUILD_HASH].rmeta",
     },
     paths: PathMapper {
         target: "[TEST_DIR]/debug_logs/target":"[TEST_DIR]/debug_logs/target",
     },
     ..
 } instance=2
+ INFO mdbook-rustdoc-links:build:rustdoc: started instance=2 rustdoc
 DEBUG mdbook-rustdoc-links:build: rustdoc input:
 //! - <span mdbook-rustdoc-links>[`fancy`]</span>
 //! - <span mdbook-rustdoc-links>[`f80`]</span>
 //! - <span mdbook-rustdoc-links>[PhantomData<T>][PhantomData<T>]</span>
+
+use debug_logs::*;
+
  instance=2
- INFO mdbook-rustdoc-links:build:rustdoc: started instance=2 rustdoc
 TRACE mdbook-rustdoc-links:build: --- rustdoc stderr
 {"$message_type":"diagnostic","message":"unresolved link to `f80`","code":{"code":"rustdoc::broken_intra_doc_links","explanation":null},"level":"warning","spans":[{"file_name":"<anon>","byte_start":85,"byte_end":88,"line_start":2,"line_end":2,"column_start":36,"column_end":39,"is_primary":true,"text":[{"text":"//! - <span mdbook-rustdoc-links>[`f80`]</span>","highlight_start":36,"highlight_end":39}],"label":"no item named `f80` in scope","suggested_replacement":null,"suggestion_applicability":null,"expansion":null}],"children":[{"message":"to escape `[` and `]` characters, add '\\' before them like `\\[` or `\\]`","code":null,"level":"help","spans":[],"children":[],"rendered":null},{"message":"`#[warn(rustdoc::broken_intra_doc_links)]` on by default","code":null,"level":"note","spans":[],"children":[],"rendered":null}],"rendered":"warning: unresolved link to `f80`\n --> <anon>:2:36/n  |\n2 | //! - <span mdbook-rustdoc-links>[`f80`]</span>\n  |                                    ^^^ no item named `f80` in scope/n  |\n  = help: to escape `[` and `]` characters, add '\\' before them like `\\[` or `\\]`\n  = note: `#[warn(rustdoc::broken_intra_doc_links)]` on by default/n\n"}
 {"$message_type":"diagnostic","message":"unresolved link to `PhantomData`","code":{"code":"rustdoc::broken_intra_doc_links","explanation":null},"level":"warning","spans":[{"file_name":"<anon>","byte_start":148,"byte_end":162,"line_start":3,"line_end":3,"column_start":51,"column_end":65,"is_primary":true,"text":[{"text":"//! - <span mdbook-rustdoc-links>[PhantomData<T>][PhantomData<T>]</span>","highlight_start":51,"highlight_end":65}],"label":"no item named `PhantomData` in scope","suggested_replacement":null,"suggestion_applicability":null,"expansion":null}],"children":[{"message":"to escape `[` and `]` characters, add '\\' before them like `\\[` or `\\]`","code":null,"level":"help","spans":[],"children":[],"rendered":null}],"rendered":"warning: unresolved link to `PhantomData`\n --> <anon>:3:51/n  |\n3 | //! - <span mdbook-rustdoc-links>[PhantomData<T>][PhantomData<T>]</span>\n  |                                                   ^^^^^^^^^^^^^^ no item named `PhantomData` in scope/n  |\n  = help: to escape `[` and `]` characters, add '\\' before them like `\\[` or `\\]`\n/n"}
