@@ -1,3 +1,5 @@
+Pull request: #39
+
 Test that the rustdoc [`-L`] and [`--extern`] flags are correctly specified when there
 are multiple versions of a crate in the dependency graph.
 
