@@ -4,9 +4,11 @@ permissions:
   contents: write
 
 on:
-  release:
-    types:
-      - published
+  # TODO: trigger from release.yml via workflow_call
+
+  # release:
+  #   types:
+  #     - published
 
   workflow_dispatch:
     inputs:
@@ -101,7 +103,7 @@ jobs:
             target/
 
       - name: Which package?
-        run: cargo xtask github which-package ${{ inputs.tag || github.event.release.tag_name }}
+        run: cargo xtask github which-package ${{ inputs.tag }}
         id: bins
 
       - name: Build mdbook-rustdoc-links
