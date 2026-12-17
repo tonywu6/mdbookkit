@@ -4,6 +4,18 @@
 
 [Code changes from v3.0.2 to v3.0.3](https://github.com/tonywu6/mdbookkit/compare/mdbook-rustdoc-links-v3.0.2...mdbook-rustdoc-links-v3.0.3)
 
+### Fixed
+
+- Fixed an [issue][issue-38] where the preprocessor may exit with an error when used with Rust 1.100 or above. This is related to [build dir layout v2], which was stabilized in 1.100.
+
+  On Rust 1.100 (or whenever build dir layout v2 is [enabled][build-dir-layout-v2-testing]), under some configuration of workspace dependencies, such as when multiple versions of the same crate are depended on, older versions of the preprocessor may exit with a cryptic "`rustdoc` did not succeed" error, or it may finish but fail to convert some links.
+
+  The preprocessor will still work with recent versions of Rust prior to 1.100, although a MSRV has not been determined.
+
+[issue-38]: https://github.com/tonywu6/mdbookkit/issues/38
+[build dir layout v2]: https://blog.rust-lang.org/2026/11/12/Rust-1.100.0/#reducing-cargo-cache-collisions
+[build-dir-layout-v2-testing]: https://blog.rust-lang.org/2026/03/13/call-for-testing-build-dir-layout-v2/
+
 ## 3.0.2
 
 [Code changes from v3.0.1 to v3.0.2](https://github.com/tonywu6/mdbookkit/compare/mdbook-rustdoc-links-v3.0.1...mdbook-rustdoc-links-v3.0.2)
